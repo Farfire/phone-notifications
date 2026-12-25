@@ -4,7 +4,7 @@ export const projects = {
   'agent-status-monitor': { name: 'Agent Status Monitor', logo: 'agent-status-monitor.png' },
   'ai-video-channel': { name: 'AI Video Channel', logo: 'ai-video-channel-2.png' },
   anomalydino: { name: 'AnomalyDINO', logo: 'anomalydino-2.png' },
-  'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection-2.png' },
+  'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection-3.png' },
   'birthday-reminder': { name: 'Birthdays', logo: 'birthday-reminder.png' },
   hubia: { name: 'HubIA GPU Server', logo: 'hubia.png' },
   'job-master': { name: 'Job Master', logo: 'job-master.png' },

@@ -56,7 +56,7 @@ test('refuses a missing or wrong token, and everything when no token is set', as
 });
 
 test('without a title, the title is the project name', async () => {
-  const cases = { 'beacon-arousal': ['Beacon Arousal Detection', 'beacon-arousal-detection-2'], 'Kitchen Remodel 3D': ['Kitchen Remodel 3D', 'kitchen-remodel-3d'],
+  const cases = { 'beacon-arousal': ['Beacon Arousal Detection', 'beacon-arousal-detection-3'], 'Kitchen Remodel 3D': ['Kitchen Remodel 3D', 'kitchen-remodel-3d'],
     'new-ai-thing': ['New AI Thing', 'general'], constructor: ['Constructor', 'general'] };
   for (const [project, [title, logo]] of Object.entries(cases)) {
     received = [];
