@@ -11,11 +11,11 @@ export const projects = {
   'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard-2.png' },
   'kitchen-remodel-3d': { name: 'Kitchen Remodel 3D', logo: 'kitchen-remodel-3d.png' },
   macbook: { name: 'MacBook', logo: 'macbook.png' },
-  'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-2.png' },
+  'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-3.png' },
   orca: { name: 'Orca', logo: 'orca.png' },
   'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder-2.png' },
   'phone-notifications': { name: 'Phone Notifications', logo: 'phone-notifications.png' },
-  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-2.png' },
+  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-3.png' },
 };
 
 const upper = new Set(['ai', 'nyc', 'sia', 'dgx', 'qa', 'rag', 'cv', '3d']);

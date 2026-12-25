@@ -13,3 +13,4 @@
 - **2026-12-25 22:11** | A tap can now open WhatsApp (`url: "whatsapp://"`), used by the housing alerts. 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
 - **2026-12-25 22:21** | Texts are now cut at 300 characters instead of 140, so housing alerts can name the person, the groups and what is unclear. The iPhone shows about four lines, the rest after a long press. 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
 - **2026-12-25 23:17** | Gave every project a clearly different background color (yellow for SIA, green for AnomalyDINO, blue for Beacon, brown for NYC Housing) and added logos for Job Master and Phone Notifications. Changed logos have new file names, because the iPhone keeps old ones. Live; 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
+- **2026-12-25 23:56** | New logos: one blue card for SIA and a skyscraper with aligned windows for NYC Housing. 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
