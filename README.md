@@ -1,5 +1,61 @@
 # phone-notifications
 
-iPhone notifications with a custom logo and title for each project, delivered through Bark.
+Send yourself iPhone notifications that carry the logo and title of the project they come from.
 
-See [PROJECT.md](PROJECT.md) and [HISTORY.md](HISTORY.md).
+<img src="public/logos/anomalydino.png" width="64" alt="Green dinosaur logo"> <img src="public/logos/birthday-reminder.png" width="64" alt="Birthday cake logo">
+
+The notifications arrive in [Bark](https://github.com/Finb/Bark), a free and open source iPhone app. This repository is the small Cloudflare Worker in front of it: it keeps your Bark key secret, knows the logo of each project, and gives all your scripts one address to call. It runs on the free Cloudflare plan.
+
+## Setup (about five minutes)
+
+You need an iPhone, a free Cloudflare account and Node.js 22 or newer. The `notify` command also needs `jq`, which recent versions of macOS include.
+
+1. Install [Bark from the App Store](https://apps.apple.com/app/bark-custom-notifications/id1403753865), open it and allow notifications. It shows a test address such as `https://api.day.app/AbCd1234/...`. The part after `api.day.app/` is your key.
+2. Clone this repository and run `npx wrangler deploy` in it. Log in when asked. It prints the address of your Worker.
+3. Put that address in `PUBLIC_URL` in `wrangler.jsonc`, then run `npx wrangler deploy` again. The iPhone downloads the logos from there.
+4. Create the token your scripts will use, and give both secrets to the Worker:
+
+   ```bash
+   mkdir -p ~/.config/phone-notifications
+   (umask 077; printf 'NOTIFY_URL=%s\nSEND_TOKEN=%s\n' 'https://YOUR-WORKER-ADDRESS' "$(openssl rand -hex 32)" > ~/.config/phone-notifications/env)
+   (source ~/.config/phone-notifications/env; printf %s "$SEND_TOKEN" | npx wrangler secret put SEND_TOKEN)
+   npx wrangler secret put BARK_KEY   # paste the key from step 1
+   ```
+
+5. Send one:
+
+   ```bash
+   bin/notify anomalydino "Training finished" "The run is done" "https://example.com"
+   ```
+
+A new secret can take a few seconds to reach every Cloudflare server. If you get `Bad token` right after step 4, try again.
+
+## Add a project and its logo
+
+1. Save a square PNG of about 512 x 512 pixels in `public/logos/`. iOS crops it to a circle and shows it at about 40 pixels, so use a few big shapes and keep them away from the corners.
+2. Add a line to `projects.js`:
+
+   ```js
+   'my-project': { name: 'My project', logo: 'my-project.png' },
+   ```
+
+   `name` is the group the notifications are filed under in Bark.
+3. Run `npm test`, then `npx wrangler deploy`.
+
+To change a logo later, give the new file a new name. The iPhone downloads each address only once.
+
+The two logos here were drawn as SVG files in `art/`. After an edit, `rsvg-convert -w 512 -h 512 art/NAME.svg -o public/logos/NAME.png` makes the PNG.
+
+## Call it without the command
+
+Send `POST /send` with the header `Authorization: Bearer <SEND_TOKEN>` and a JSON body:
+
+```json
+{ "project": "my-project", "title": "Hello", "body": "It works", "url": "https://example.com" }
+```
+
+`url` is optional and must start with `http://` or `https://`. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
+
+## Tests
+
+`npm test` checks the request handling against a fake Bark server. It sends nothing to your phone.

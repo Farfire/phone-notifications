@@ -1,0 +1,13 @@
+{
+  "name": "phone-notifications",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "observability": { "enabled": true },
+  "vars": {
+    // The public address of this Worker. The iPhone downloads the logos from it.
+    "PUBLIC_URL": "https://phone-notifications.build-iphone-widget-and-pwa.workers.dev",
+    "BARK_URL": "https://api.day.app"
+  }
+}

@@ -1,0 +1,48 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
+import projects from './projects.js';
+
+const fail = (status, error) => Response.json({ error }, { status });
+const hash = text => createHash('sha256').update(text).digest();
+const isText = value => typeof value === 'string' && value.trim() !== '';
+const isWebLink = value => typeof value === 'string' && /^https?:\/\//i.test(value) && URL.canParse(value);
+
+export default {
+  async fetch(request, env) {
+    if (request.method !== 'POST' || new URL(request.url).pathname !== '/send') return fail(404, 'Use POST /send');
+
+    // Hashing first gives both sides the same length, which timingSafeEqual needs.
+    const authorization = request.headers.get('authorization') || '';
+    if (!env.SEND_TOKEN || !timingSafeEqual(hash(authorization), hash(`Bearer ${env.SEND_TOKEN}`))) return fail(401, 'Bad token');
+
+    const input = await request.json().catch(() => null);
+    if (!isText(input?.project) || !isText(input.title) || !isText(input.body)) return fail(400, 'project, title and body are required texts');
+    if (input.url != null && !isWebLink(input.url)) return fail(400, 'url must be an http or https link');
+    if (!Object.hasOwn(projects, input.project)) return fail(400, 'Unknown project');
+    if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
+
+    const { name, logo } = projects[input.project];
+    try {
+      const answer = await fetch(`${env.BARK_URL}/push`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({
+          device_key: env.BARK_KEY,
+          title: input.title,
+          body: input.body,
+          url: input.url ?? undefined,
+          icon: `${env.PUBLIC_URL}/logos/${logo}`,
+          group: name,
+          level: 'active',
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      const { code } = await answer.json();
+      if (answer.ok && code === 200) return Response.json({ ok: true });
+      // Bark's own message can contain the device key, so only the numbers are logged.
+      console.error('Bark refused', answer.status, code);
+    } catch (error) {
+      console.error('Bark did not answer', error.name);
+    }
+    return fail(502, 'Bark refused or did not answer');
+  },
+};

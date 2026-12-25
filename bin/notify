@@ -1,0 +1,12 @@
+#!/bin/bash
+# Sends one iPhone notification: notify <project> <title> <body> [url]
+set -euo pipefail
+if (( $# < 3 || $# > 4 )); then echo "Usage: notify <project> <title> <body> [url]" >&2; exit 2; fi
+source "$HOME/.config/phone-notifications/env" # NOTIFY_URL and SEND_TOKEN
+
+# The token goes through a file descriptor, so it never shows in the process list.
+jq -n --arg project "$1" --arg title "$2" --arg body "$3" --arg url "${4:-}" \
+  '{$project, $title, $body} + if $url == "" then {} else {$url} end' |
+  curl -sS --fail-with-body --max-time 20 -H @<(printf 'Authorization: Bearer %s' "$SEND_TOKEN") \
+    -H 'Content-Type: application/json' --data-binary @- "$NOTIFY_URL/send"
+echo
