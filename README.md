@@ -1,4 +1,6 @@
-# phone-notifications
+<img src="logo.png" width="80" alt="Phone Notifications logo">
+
+# Phone Notifications
 
 Send yourself iPhone notifications that carry the logo and title of the project they come from.
 
