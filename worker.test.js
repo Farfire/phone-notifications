@@ -37,6 +37,11 @@ test('sends the title, text, logo and link to Bark', async () => {
   }]);
 });
 
+test('a tap can open WhatsApp', async () => {
+  assert.equal((await send({ ...message, url: 'whatsapp://' })).status, 200);
+  assert.equal(received[0].url, 'whatsapp://');
+});
+
 test('the link is optional', async () => {
   assert.equal((await send({ ...message, url: undefined })).status, 200);
   assert.equal('url' in received[0], false);

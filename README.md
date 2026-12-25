@@ -54,7 +54,7 @@ Send `POST /send` with the header `Authorization: Bearer <SEND_TOKEN>` and a JSO
 { "project": "my-project", "body": "50% done, ETA 20:30", "url": "https://example.com" }
 ```
 
-`url` is optional and must start with `http://` or `https://`. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
+`url` is optional and must start with `http://` or `https://`, or be `whatsapp://` to open WhatsApp. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
 
 ## Tests
 
