@@ -1,6 +1,28 @@
-// `name` groups the notifications of a project on the iPhone. `logo` is a file in public/logos.
+// `name` is the title of the notification and its group in Bark. `logo` is a file in public/logos.
 // The iPhone keeps a logo forever under its URL: to change one, give the file a new name.
-export default {
+export const projects = {
+  'agent-status-monitor': { name: 'Agent Status Monitor', logo: 'agent-status-monitor.png' },
+  'ai-video-channel': { name: 'AI Video Channel', logo: 'ai-video-channel.png' },
   anomalydino: { name: 'AnomalyDINO', logo: 'anomalydino.png' },
+  'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection.png' },
   'birthday-reminder': { name: 'Birthdays', logo: 'birthday-reminder.png' },
+  hubia: { name: 'HubIA GPU Server', logo: 'hubia.png' },
+  'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard.png' },
+  'kitchen-remodel-3d': { name: 'Kitchen Remodel 3D', logo: 'kitchen-remodel-3d.png' },
+  macbook: { name: 'MacBook', logo: 'macbook.png' },
+  'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher.png' },
+  orca: { name: 'Orca', logo: 'orca.png' },
+  'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder.png' },
+  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection.png' },
 };
+
+const upper = new Set(['ai', 'nyc', 'sia', 'dgx', 'qa', 'rag', 'cv', '3d']);
+const words = slug => slug.split('-').map(w => upper.has(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(' ');
+
+// Accepts "Beacon Arousal" or "beacon-arousal" for beacon-arousal-detection. A project without a logo gets the bell.
+export function findProject(text) {
+  const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (!slug) return null;
+  const key = Object.hasOwn(projects, slug) ? slug : Object.keys(projects).find(k => k.startsWith(`${slug}-`));
+  return key ? projects[key] : { name: words(slug), logo: 'general.png' };
+}

@@ -17,15 +17,15 @@ Send Fabian iPhone notifications that show the logo and name of the project they
 
 | Field | Required | Meaning |
 |---|---|---|
-| `project` | yes | Key in the project list, for example `birthday-reminder` or `anomalydino` |
-| `title` | yes | Title of the notification |
-| `body` | yes | Text of the notification |
+| `project` | yes | Project name or key, for example `birthday-reminder`. Without a logo of its own, it gets a bell |
+| `title` | no | Title of the notification. Default: the project name |
+| `body` | yes | Text of the notification, cut after 140 characters |
 | `url` | no | Page opened by a tap |
 
-Answers: `200 {"ok":true}` only when Bark accepted the message; `400` bad input or unknown project; `401` bad token; `502` Bark refused or did not answer; `503` no Bark key set yet.
+Answers: `200 {"ok":true}` only when Bark accepted the message; `400` bad input; `401` bad token; `502` Bark refused or did not answer; `503` no Bark key set yet.
 
 Other Cloudflare Workers call it through a service binding to `phone-notifications`. Changing this contract requires updating `birthday-reminder` too.
 
 ## Not in scope for now
 
-Moving the existing Slack alerts here, message history, and other phones.
+Message history, and other phones.

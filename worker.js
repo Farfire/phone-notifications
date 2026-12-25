@@ -1,9 +1,12 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import projects from './projects.js';
+import { findProject } from './projects.js';
 
 const fail = (status, error) => Response.json({ error }, { status });
 const hash = text => createHash('sha256').update(text).digest();
 const isText = value => typeof value === 'string' && value.trim() !== '';
+// iOS shows about four lines before cutting the text, so a longer one is cut here, between two words.
+const MAX_BODY = 140;
+const shorten = text => text.length <= MAX_BODY ? text : `${text.slice(0, MAX_BODY).replace(/\s+\S*$/, '')}…`;
 const isWebLink = value => typeof value === 'string' && /^https?:\/\//i.test(value) && URL.canParse(value);
 
 export default {
@@ -15,20 +18,22 @@ export default {
     if (!env.SEND_TOKEN || !timingSafeEqual(hash(authorization), hash(`Bearer ${env.SEND_TOKEN}`))) return fail(401, 'Bad token');
 
     const input = await request.json().catch(() => null);
-    if (!isText(input?.project) || !isText(input.title) || !isText(input.body)) return fail(400, 'project, title and body are required texts');
+    if (!isText(input?.project) || !isText(input.body)) return fail(400, 'project and body are required texts');
+    if (input.title != null && !isText(input.title)) return fail(400, 'title must be a text');
     if (input.url != null && !isWebLink(input.url)) return fail(400, 'url must be an http or https link');
-    if (!Object.hasOwn(projects, input.project)) return fail(400, 'Unknown project');
+    const project = findProject(input.project);
+    if (!project) return fail(400, 'project must contain a letter or a digit');
     if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
 
-    const { name, logo } = projects[input.project];
+    const { name, logo } = project;
     try {
       const answer = await fetch(`${env.BARK_URL}/push`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify({
           device_key: env.BARK_KEY,
-          title: input.title,
-          body: input.body,
+          title: input.title ?? name,
+          body: shorten(input.body.trim()),
           url: input.url ?? undefined,
           icon: `${env.PUBLIC_URL}/logos/${logo}`,
           group: name,

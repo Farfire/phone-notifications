@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { after, before, beforeEach, test } from 'node:test';
-import projects from './projects.js';
+import { projects } from './projects.js';
 import worker from './worker.js';
 
 let bark, env, received, reply;
@@ -50,9 +50,25 @@ test('refuses a missing or wrong token, and everything when no token is set', as
   assert.equal(received.length, 0);
 });
 
-test('refuses bad input and unknown projects', async () => {
-  const bad = ['not json', 'null', { ...message, title: ' ' }, { ...message, body: 5 }, { ...message, project: 'nope' },
-    { ...message, project: 'constructor' }, { ...message, url: 'javascript:alert(1)' }, { ...message, url: 'https://' }];
+test('without a title, the title is the project name', async () => {
+  const cases = { 'beacon-arousal': ['Beacon Arousal Detection', 'beacon-arousal-detection'], 'Kitchen Remodel 3D': ['Kitchen Remodel 3D', 'kitchen-remodel-3d'],
+    'new-ai-thing': ['New AI Thing', 'general'], constructor: ['Constructor', 'general'] };
+  for (const [project, [title, logo]] of Object.entries(cases)) {
+    received = [];
+    assert.equal((await send({ project, body: '50% done' })).status, 200);
+    assert.equal(received[0].title, title);
+    assert.equal(received[0].icon, `https://logos.example/logos/${logo}.png`);
+  }
+});
+
+test('cuts a long text between two words', async () => {
+  await send({ ...message, body: 'word '.repeat(60) });
+  assert.ok(received[0].body.length <= 141 && received[0].body.endsWith('word…'));
+});
+
+test('refuses bad input', async () => {
+  const bad = ['not json', 'null', { ...message, title: ' ' }, { ...message, body: 5 }, { ...message, project: '--' },
+    { ...message, url: 'javascript:alert(1)' }, { ...message, url: 'https://' }];
   for (const body of bad) assert.equal((await send(body)).status, 400, JSON.stringify(body));
   assert.equal(received.length, 0);
 });
@@ -71,5 +87,5 @@ test('answers 502 when Bark refuses, talks nonsense or is down', async () => {
 });
 
 test('every project has its logo file', () => {
-  for (const { logo } of Object.values(projects)) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
+  for (const { logo } of [...Object.values(projects), { logo: 'general.png' }]) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
 });

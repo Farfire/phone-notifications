@@ -25,7 +25,7 @@ You need an iPhone, a free Cloudflare account and Node.js 22 or newer. The `noti
 5. Send one:
 
    ```bash
-   bin/notify anomalydino "Training finished" "The run is done" "https://example.com"
+   bin/notify anomalydino "Training finished" "https://example.com"
    ```
 
 A new secret can take a few seconds to reach every Cloudflare server. If you get `Bad token` right after step 4, try again.
@@ -39,19 +39,19 @@ A new secret can take a few seconds to reach every Cloudflare server. If you get
    'my-project': { name: 'My project', logo: 'my-project.png' },
    ```
 
-   `name` is the group the notifications are filed under in Bark.
+   `name` is the title of the notifications, and the group they are filed under in Bark. A project that is not in the list still works, with a bell as its logo.
 3. Run `npm test`, then `npx wrangler deploy`.
 
 To change a logo later, give the new file a new name. The iPhone downloads each address only once.
 
-The two logos here were drawn as SVG files in `art/`. After an edit, `rsvg-convert -w 512 -h 512 art/NAME.svg -o public/logos/NAME.png` makes the PNG.
+The logos here were drawn as SVG files in `art/`. After an edit, `rsvg-convert -w 512 -h 512 art/NAME.svg -o public/logos/NAME.png` makes the PNG.
 
 ## Call it without the command
 
 Send `POST /send` with the header `Authorization: Bearer <SEND_TOKEN>` and a JSON body:
 
 ```json
-{ "project": "my-project", "title": "Hello", "body": "It works", "url": "https://example.com" }
+{ "project": "my-project", "body": "50% done, ETA 20:30", "url": "https://example.com" }
 ```
 
 `url` is optional and must start with `http://` or `https://`. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
