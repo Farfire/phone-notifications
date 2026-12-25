@@ -4,7 +4,7 @@
 
 Send yourself iPhone notifications that carry the logo and title of the project they come from.
 
-<img src="public/logos/anomalydino.png" width="64" alt="Green dinosaur logo"> <img src="public/logos/birthday-reminder.png" width="64" alt="Birthday cake logo">
+<img src="public/logos/anomalydino-2.png" width="64" alt="Green dinosaur logo"> <img src="public/logos/birthday-reminder.png" width="64" alt="Birthday cake logo">
 
 The notifications arrive in [Bark](https://github.com/Finb/Bark), a free and open source iPhone app. This repository is the small Cloudflare Worker in front of it: it keeps your Bark key secret, knows the logo of each project, and gives all your scripts one address to call. It runs on the free Cloudflare plan.
 
@@ -44,7 +44,7 @@ A new secret can take a few seconds to reach every Cloudflare server. If you get
    `name` is the title of the notifications, and the group they are filed under in Bark. A project that is not in the list still works, with a bell as its logo.
 3. Run `npm test`, then `npx wrangler deploy`.
 
-To change a logo later, give the new file a new name. The iPhone downloads each address only once.
+To change a logo later, give the new file a new name (`my-project-2.png`). The iPhone downloads each address only once.
 
 The logos here were drawn as SVG files in `art/`. After an edit, `rsvg-convert -w 512 -h 512 art/NAME.svg -o public/logos/NAME.png` makes the PNG.
 

@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#17324d"/>
+  <rect width="512" height="512" fill="#95d957"/>
   <!-- back spikes -->
   <path d="M196 112l-62-14 14 62-58 12 32 52-50 34 50 34-24 56 62 0z" fill="#ffb02e" stroke="#ffb02e" stroke-width="14" stroke-linejoin="round"/>
   <!-- neck and head, facing right -->
-  <path d="M130 512V230c0-84 56-138 140-138 62 0 98 26 112 66 46 8 72 38 72 80 0 52-38 84-94 84h-44v190z" fill="#4fd08a"/>
+  <path d="M130 512V230c0-84 56-138 140-138 62 0 98 26 112 66 46 8 72 38 72 80 0 52-38 84-94 84h-44v190z" fill="#1c7d47"/>
   <!-- belly -->
-  <path d="M236 512V372c0-28 18-48 44-50h36v190z" fill="#b9f2c9"/>
+  <path d="M236 512V372c0-28 18-48 44-50h36v190z" fill="#dcf7b8"/>
   <!-- eye -->
   <circle cx="296" cy="178" r="38" fill="#fff"/>
-  <circle cx="306" cy="180" r="21" fill="#17324d"/>
+  <circle cx="306" cy="180" r="21" fill="#0b2e1a"/>
   <circle cx="314" cy="171" r="7" fill="#fff"/>
   <!-- nostril and smile -->
-  <circle cx="412" cy="206" r="10" fill="#17324d"/>
-  <path d="M430 258c-34 26-92 28-134 2" fill="none" stroke="#17324d" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="412" cy="206" r="10" fill="#0b2e1a"/>
+  <path d="M430 258c-34 26-92 28-134 2" fill="none" stroke="#0b2e1a" stroke-width="14" stroke-linecap="round"/>
 </svg>

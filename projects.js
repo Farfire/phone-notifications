@@ -2,18 +2,20 @@
 // The iPhone keeps a logo forever under its URL: to change one, give the file a new name.
 export const projects = {
   'agent-status-monitor': { name: 'Agent Status Monitor', logo: 'agent-status-monitor.png' },
-  'ai-video-channel': { name: 'AI Video Channel', logo: 'ai-video-channel.png' },
-  anomalydino: { name: 'AnomalyDINO', logo: 'anomalydino.png' },
-  'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection.png' },
+  'ai-video-channel': { name: 'AI Video Channel', logo: 'ai-video-channel-2.png' },
+  anomalydino: { name: 'AnomalyDINO', logo: 'anomalydino-2.png' },
+  'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection-2.png' },
   'birthday-reminder': { name: 'Birthdays', logo: 'birthday-reminder.png' },
   hubia: { name: 'HubIA GPU Server', logo: 'hubia.png' },
-  'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard.png' },
+  'job-master': { name: 'Job Master', logo: 'job-master.png' },
+  'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard-2.png' },
   'kitchen-remodel-3d': { name: 'Kitchen Remodel 3D', logo: 'kitchen-remodel-3d.png' },
   macbook: { name: 'MacBook', logo: 'macbook.png' },
-  'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher.png' },
+  'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-2.png' },
   orca: { name: 'Orca', logo: 'orca.png' },
-  'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder.png' },
-  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection.png' },
+  'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder-2.png' },
+  'phone-notifications': { name: 'Phone Notifications', logo: 'phone-notifications.png' },
+  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-2.png' },
 };
 
 const upper = new Set(['ai', 'nyc', 'sia', 'dgx', 'qa', 'rag', 'cv', '3d']);
