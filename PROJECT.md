@@ -19,7 +19,7 @@ Send Fabian iPhone notifications that show the logo and name of the project they
 |---|---|---|
 | `project` | yes | Project name or key, for example `birthday-reminder`. Without a logo of its own, it gets a bell |
 | `title` | no | Title of the notification. Default: the project name |
-| `body` | yes | Text of the notification, cut after 140 characters |
+| `body` | yes | Text of the notification, cut after 300 characters; the iPhone shows about four lines, the rest after a long press |
 | `url` | no | Opened by a tap: a web page, or `whatsapp://` for the WhatsApp app |
 
 Answers: `200 {"ok":true}` only when Bark accepted the message; `400` bad input; `401` bad token; `502` Bark refused or did not answer; `503` no Bark key set yet.

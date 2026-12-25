@@ -67,8 +67,8 @@ test('without a title, the title is the project name', async () => {
 });
 
 test('cuts a long text between two words', async () => {
-  await send({ ...message, body: 'word '.repeat(60) });
-  assert.ok(received[0].body.length <= 141 && received[0].body.endsWith('word…'));
+  await send({ ...message, body: 'word '.repeat(100) });
+  assert.ok(received[0].body.length <= 301 && received[0].body.endsWith('word…'));
 });
 
 test('refuses bad input', async () => {

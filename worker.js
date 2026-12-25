@@ -4,8 +4,8 @@ import { findProject } from './projects.js';
 const fail = (status, error) => Response.json({ error }, { status });
 const hash = text => createHash('sha256').update(text).digest();
 const isText = value => typeof value === 'string' && value.trim() !== '';
-// iOS shows about four lines before cutting the text, so a longer one is cut here, between two words.
-const MAX_BODY = 140;
+// iOS shows about four lines, and the rest after a long press. Anything longer is cut here, between two words.
+const MAX_BODY = 300;
 const shorten = text => text.length <= MAX_BODY ? text : `${text.slice(0, MAX_BODY).replace(/\s+\S*$/, '')}…`;
 // A web page, or an iPhone app on this list.
 const isLink = value => typeof value === 'string' && (value === 'whatsapp://' || (/^https?:\/\//i.test(value) && URL.canParse(value)));
