@@ -24,3 +24,4 @@
 - **2026-12-26 10:09** | Fabian chose the tilted yellow bell on black. SIA is now a navy card with a red alert on sand, the default among 8 more professional cards until he picks. 13 of 13 tests pass, deployed. [Bell](art/general.svg), [SIA](art/sia-fraud-detection.svg)
 - **2026-12-26 10:48** | Added the Colab Credits project, a white gauge on olive. 13 of 13 tests pass, deployed. [Logo](art/colab-credits.svg)
 - **2026-12-26 11:06** | Fabian chose the SIA logo: a white card with a navy shield on emerald. 13 of 13 tests pass, deployed. [SIA](art/sia-fraud-detection.svg)
+- **2026-12-26 11:12** | Fabian confirmed the closing text on his iPhone: the test and last night's question both changed to their closing text. Neither vanished by itself, as expected from the iOS limit above. No code change. [PROJECT.md](PROJECT.md)
