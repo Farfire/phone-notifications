@@ -5,6 +5,7 @@
 |---|---|---|---|---|---|
 | 1 | First version | 2026-12-25 | Live; the logo and title were confirmed on the iPhone | Done | [Commit 2a101a9](https://github.com/Farfire/phone-notifications/commit/2a101a9) |
 | 2 | One logo per project, replaces Slack | 2026-12-25 | 13 projects plus a bell for the others; all personal alerts switched | Done | [PROJECT.md](PROJECT.md) |
+| 3 | Remove a notification after sending it | 2026-12-26 | Live; Bark accepts the removal, iPhone check pending | Waiting for Fabian | [PROJECT.md](PROJECT.md) |
 
 ## Log
 - **2026-12-25 20:28** | Created the public repository and settled the goal and approach. Next step: build and deploy the first version. [PROJECT.md](PROJECT.md)
@@ -14,3 +15,4 @@
 - **2026-12-25 22:21** | Texts are now cut at 300 characters instead of 140, so housing alerts can name the person, the groups and what is unclear. The iPhone shows about four lines, the rest after a long press. 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
 - **2026-12-25 23:17** | Gave every project a clearly different background color (yellow for SIA, green for AnomalyDINO, blue for Beacon, brown for NYC Housing) and added logos for Job Master and Phone Notifications. Changed logos have new file names, because the iPhone keeps old ones. Live; 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
 - **2026-12-25 23:56** | New logos: one blue card for SIA and a skyscraper with aligned windows for NYC Housing. 10 of 10 tests pass. [PROJECT.md](PROJECT.md)
+- **2026-12-26 01:28** | Notifications can carry an `id` and be removed with it (`bin/notify --delete <id>`). The phone-alert skill's `ask.sh` now removes a question once it is answered. 11 of 11 tests pass, deployed, Bark accepted a real send and removal. Next step: confirm on the iPhone that it disappears (needs Background App Refresh for Bark). [PROJECT.md](PROJECT.md)

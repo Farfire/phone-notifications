@@ -58,6 +58,8 @@ Send `POST /send` with the header `Authorization: Bearer <SEND_TOKEN>` and a JSO
 
 `url` is optional and must start with `http://` or `https://`, or be `whatsapp://` to open WhatsApp. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
 
+Add an `id` to remove the notification later with `{ "id": "the-same-id", "delete": true }`, or `bin/notify --delete the-same-id`. iOS must allow Background App Refresh for Bark.
+
 ## Tests
 
 `npm test` checks the request handling against a fake Bark server. It sends nothing to your phone.

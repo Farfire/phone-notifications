@@ -1,9 +1,14 @@
 #!/bin/bash
-# Sends one iPhone notification: notify <project> <text> [url]
+# Sends one iPhone notification: notify <project> <text> [url] [id]
+# Removes one that was sent with an id: notify --delete <id>
 # The title is the project name. DRY_RUN=1 prints the message instead of sending it.
 set -euo pipefail
-if (( $# < 2 || $# > 3 )); then echo "Usage: notify <project> <text> [url]" >&2; exit 2; fi
-message=$(jq -cn --arg project "$1" --arg body "$2" --arg url "${3:-}" '{$project, $body} + if $url == "" then {} else {$url} end')
+if (( $# < 2 || $# > 4 )); then echo "Usage: notify <project> <text> [url] [id], or notify --delete <id>" >&2; exit 2; fi
+if [ "$1" = --delete ]; then
+  message=$(jq -cn --arg id "$2" '{$id, delete: true}')
+else
+  message=$(jq -cn --arg project "$1" --arg body "$2" --arg url "${3:-}" --arg id "${4:-}" '{$project, $body, $url, $id} | with_entries(select(.value != ""))')
+fi
 if [ -n "${DRY_RUN:-}" ]; then echo "$message"; exit 0; fi
 source "$HOME/.config/phone-notifications/env" # NOTIFY_URL and SEND_TOKEN
 

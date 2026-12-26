@@ -21,6 +21,9 @@ Send Fabian iPhone notifications that show the logo and name of the project they
 | `title` | no | Title of the notification. Default: the project name |
 | `body` | yes | Text of the notification, cut after 300 characters; the iPhone shows about four lines, the rest after a long press |
 | `url` | no | Opened by a tap: a web page, or `whatsapp://` for the WhatsApp app |
+| `id` | no | 1 to 64 letters, digits, `-` or `_`. Lets you delete the notification later; sending the same `id` again replaces it |
+
+To delete a notification, send `{"id": "...", "delete": true}`. The iPhone needs Background App Refresh turned on for Bark.
 
 Answers: `200 {"ok":true}` only when Bark accepted the message; `400` bad input; `401` bad token; `502` Bark refused or did not answer; `503` no Bark key set yet.
 

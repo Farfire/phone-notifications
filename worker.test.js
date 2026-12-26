@@ -47,6 +47,16 @@ test('the link is optional', async () => {
   assert.equal('url' in received[0], false);
 });
 
+test('a notification sent with an id can be deleted', async () => {
+  assert.equal((await send({ ...message, id: 'question-1' })).status, 200);
+  assert.equal(received[0].id, 'question-1');
+  assert.equal((await send({ id: 'question-1', delete: true })).status, 200);
+  assert.deepEqual(received[1], { path: '/push', device_key: 'key', id: 'question-1', delete: '1' });
+  assert.equal((await send({ id: 'question-1', delete: true }, 'wrong')).status, 401);
+  for (const bad of [{ delete: true }, { id: 'a b', delete: true }, { ...message, id: 5 }]) assert.equal((await send(bad)).status, 400);
+  assert.equal(received.length, 2);
+});
+
 test('refuses a missing or wrong token, and everything when no token is set', async () => {
   assert.equal((await send(message, null)).status, 401);
   assert.equal((await send(message, 'wrong')).status, 401);

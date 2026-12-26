@@ -10,6 +10,26 @@ const shorten = text => text.length <= MAX_BODY ? text : `${text.slice(0, MAX_BO
 // A web page, or an iPhone app on this list.
 const isLink = value => typeof value === 'string' && (value === 'whatsapp://' || (/^https?:\/\//i.test(value) && URL.canParse(value)));
 
+const isId = value => typeof value === 'string' && /^[\w-]{1,64}$/.test(value);
+
+async function push(env, message) {
+  try {
+    const answer = await fetch(`${env.BARK_URL}/push`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ device_key: env.BARK_KEY, ...message }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const { code } = await answer.json();
+    if (answer.ok && code === 200) return Response.json({ ok: true });
+    // Bark's own message can contain the device key, so only the numbers are logged.
+    console.error('Bark refused', answer.status, code);
+  } catch (error) {
+    console.error('Bark did not answer', error.name);
+  }
+  return fail(502, 'Bark refused or did not answer');
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== 'POST' || new URL(request.url).pathname !== '/send') return fail(404, 'Use POST /send');
@@ -19,6 +39,12 @@ export default {
     if (!env.SEND_TOKEN || !timingSafeEqual(hash(authorization), hash(`Bearer ${env.SEND_TOKEN}`))) return fail(401, 'Bad token');
 
     const input = await request.json().catch(() => null);
+    if (input?.id != null && !isId(input.id)) return fail(400, 'id must be 1 to 64 letters, digits, - or _');
+    if (input?.delete === true) {
+      if (input.id == null) return fail(400, 'delete needs an id');
+      if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
+      return push(env, { id: input.id, delete: '1' });
+    }
     if (!isText(input?.project) || !isText(input.body)) return fail(400, 'project and body are required texts');
     if (input.title != null && !isText(input.title)) return fail(400, 'title must be a text');
     if (input.url != null && !isLink(input.url)) return fail(400, 'url must be an http or https link, or whatsapp://');
@@ -27,28 +53,14 @@ export default {
     if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
 
     const { name, logo } = project;
-    try {
-      const answer = await fetch(`${env.BARK_URL}/push`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify({
-          device_key: env.BARK_KEY,
-          title: input.title ?? name,
-          body: shorten(input.body.trim()),
-          url: input.url ?? undefined,
-          icon: `${env.PUBLIC_URL}/logos/${logo}`,
-          group: name,
-          level: 'active',
-        }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      const { code } = await answer.json();
-      if (answer.ok && code === 200) return Response.json({ ok: true });
-      // Bark's own message can contain the device key, so only the numbers are logged.
-      console.error('Bark refused', answer.status, code);
-    } catch (error) {
-      console.error('Bark did not answer', error.name);
-    }
-    return fail(502, 'Bark refused or did not answer');
+    return push(env, {
+      title: input.title ?? name,
+      body: shorten(input.body.trim()),
+      url: input.url ?? undefined,
+      id: input.id ?? undefined,
+      icon: `${env.PUBLIC_URL}/logos/${logo}`,
+      group: name,
+      level: 'active',
+    });
   },
 };
