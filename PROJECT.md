@@ -2,7 +2,7 @@
 
 ## Goal
 
-Send Fabian iPhone notifications that show the logo and name of the project they come from, instead of the Slack logo. Any of his projects can use it.
+Send Fabian iPhone notifications that show the logo and name of the project they come from. Any of his projects can use it.
 
 ## Chosen approach
 
