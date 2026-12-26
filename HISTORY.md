@@ -26,3 +26,4 @@
 - **2026-12-26 11:06** | Fabian chose the SIA logo: a white card with a navy shield on emerald. 13 of 13 tests pass, deployed. [SIA](art/sia-fraud-detection.svg)
 - **2026-12-26 11:12** | Fabian confirmed the closing text on his iPhone: the test and last night's question both changed to their closing text. Neither vanished by itself, as expected from the iOS limit above. No code change. [PROJECT.md](PROJECT.md)
 - **2026-12-26 11:13** | Progress updates of one job now replace each other: the phone-alert skill's `progress.sh` sends the same `id` for the same project and job. No change in this repository. Next step: confirm on the iPhone that only the last update of the test remains. [PROJECT.md](PROJECT.md)
+- **2026-12-26 11:46** | Fabian confirmed on his iPhone that only the last progress update stays visible (five updates sent about 6 seconds apart). [PROJECT.md](PROJECT.md)
