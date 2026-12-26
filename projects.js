@@ -15,7 +15,7 @@ export const projects = {
   'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-3.png' },
   orca: { name: 'Orca', logo: 'orca.png' },
   'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder-2.png' },
-  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-5.png' },
+  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-6.png' },
 };
 
 const upper = new Set(['ai', 'nyc', 'sia', 'dgx', 'qa', 'rag', 'cv', '3d']);
