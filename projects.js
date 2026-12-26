@@ -14,7 +14,7 @@ export const projects = {
   'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-3.png' },
   orca: { name: 'Orca', logo: 'orca.png' },
   'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder-2.png' },
-  'phone-notifications': { name: 'Phone Notifications', logo: 'phone-notifications-2.png' },
+  'phone-notifications': { name: 'Phone Notifications', logo: 'phone-notifications-3.png' },
   'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-3.png' },
 };
 
