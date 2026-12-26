@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#6d3bd1"/>
+  <rect width="512" height="512" fill="#8e2fd0"/>
   <!-- candle and flame -->
   <rect x="238" y="150" width="36" height="96" rx="8" fill="#5fe0d0"/>
   <path d="M256 58c30 36 40 52 40 70a40 40 0 0 1-80 0c0-18 10-34 40-70z" fill="#ffc933"/>

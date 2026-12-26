@@ -1,11 +1,12 @@
 #!/bin/bash
 # Sends one iPhone notification: notify <project> <text> [url] [id]
-# Removes one that was sent with an id: notify --delete <id>
+# Removes one that was sent with an id: notify --delete <id> [project] [closing text]
+# iOS may wait until Bark is opened to remove it; the closing text replaces it quietly until then.
 # The title is the project name. DRY_RUN=1 prints the message instead of sending it.
 set -euo pipefail
-if (( $# < 2 || $# > 4 )); then echo "Usage: notify <project> <text> [url] [id], or notify --delete <id>" >&2; exit 2; fi
+if (( $# < 2 || $# > 4 )); then echo "Usage: notify <project> <text> [url] [id], or notify --delete <id> [project] [closing text]" >&2; exit 2; fi
 if [ "$1" = --delete ]; then
-  message=$(jq -cn --arg id "$2" '{$id, delete: true}')
+  message=$(jq -cn --arg id "$2" --arg project "${3:-}" --arg body "${4:-}" '{$id, delete: true, $project, $body} | with_entries(select(.value != ""))')
 else
   message=$(jq -cn --arg project "$1" --arg body "$2" --arg url "${3:-}" --arg id "${4:-}" '{$project, $body, $url, $id} | with_entries(select(.value != ""))')
 fi

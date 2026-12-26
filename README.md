@@ -4,7 +4,7 @@
 
 Send yourself iPhone notifications that carry the logo and title of the project they come from.
 
-<img src="public/logos/anomalydino-2.png" width="64" alt="Green dinosaur logo"> <img src="public/logos/birthday-reminder.png" width="64" alt="Birthday cake logo">
+<img src="public/logos/anomalydino-2.png" width="64" alt="Green dinosaur logo"> <img src="public/logos/birthday-reminder-2.png" width="64" alt="Birthday cake logo">
 
 The notifications arrive in [Bark](https://github.com/Finb/Bark), a free and open source iPhone app. This repository is the small Cloudflare Worker in front of it: it keeps your Bark key secret, knows the logo of each project, and gives all your scripts one address to call. It runs on the free Cloudflare plan.
 
@@ -34,7 +34,7 @@ A new secret can take a few seconds to reach every Cloudflare server. If you get
 
 ## Add a project and its logo
 
-1. Save a square PNG of about 512 x 512 pixels in `public/logos/`. iOS crops it to a circle and shows it at about 40 pixels, so use a few big shapes and keep them away from the corners.
+1. Save a square PNG of about 512 x 512 pixels in `public/logos/`. iOS crops it to a circle and shows it at about 40 pixels, so use a few big shapes and keep them away from the corners. Save its drawing as `art/my-project.svg`, with the background as the first `<rect>`: `npm test` refuses a background too close to another logo's.
 2. Add a line to `projects.js`:
 
    ```js
@@ -58,7 +58,7 @@ Send `POST /send` with the header `Authorization: Bearer <SEND_TOKEN>` and a JSO
 
 `url` is optional and must start with `http://` or `https://`, or be `whatsapp://` to open WhatsApp. The answer is `200` once Bark has accepted the message. The error codes are listed in [PROJECT.md](PROJECT.md). Another Worker on the same Cloudflare account can call it through a service binding to `phone-notifications`.
 
-Add an `id` to remove the notification later with `{ "id": "the-same-id", "delete": true }`, or `bin/notify --delete the-same-id`. iOS must allow Background App Refresh for Bark.
+Add an `id` to remove the notification later with `{ "id": "the-same-id", "delete": true }`, or `bin/notify --delete the-same-id`. iOS must allow Background App Refresh for Bark, and recent versions often [wait until you open Bark](https://github.com/Finb/Bark/issues/297). To close it right away, add a closing text that quietly replaces it: `bin/notify --delete the-same-id my-project "✅ Answered"`.
 
 ## Tests
 

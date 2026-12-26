@@ -12,6 +12,8 @@ const isLink = value => typeof value === 'string' && (value === 'whatsapp://' ||
 
 const isId = value => typeof value === 'string' && /^[\w-]{1,64}$/.test(value);
 
+const look = (env, { name, logo }) => ({ title: name, icon: `${env.PUBLIC_URL}/logos/${logo}`, group: name });
+
 async function push(env, message) {
   try {
     const answer = await fetch(`${env.BARK_URL}/push`, {
@@ -43,6 +45,13 @@ export default {
     if (input?.delete === true) {
       if (input.id == null) return fail(400, 'delete needs an id');
       if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
+      // Recent iOS only runs Bark's silent removal once Bark is opened, so the notification is first replaced by a quiet closing text.
+      if (input.project != null || input.body != null) {
+        const project = isText(input.project) && isText(input.body) && findProject(input.project);
+        if (!project) return fail(400, 'a closing text needs project and body');
+        const replaced = await push(env, { ...look(env, project), body: shorten(input.body.trim()), id: input.id, level: 'passive' });
+        if (!replaced.ok) return replaced;
+      }
       return push(env, { id: input.id, delete: '1' });
     }
     if (!isText(input?.project) || !isText(input.body)) return fail(400, 'project and body are required texts');
@@ -52,14 +61,13 @@ export default {
     if (!project) return fail(400, 'project must contain a letter or a digit');
     if (!env.BARK_KEY) return fail(503, 'No Bark key set yet');
 
-    const { name, logo } = project;
+    const shown = look(env, project);
     return push(env, {
-      title: input.title ?? name,
+      ...shown,
+      title: input.title ?? shown.title,
       body: shorten(input.body.trim()),
       url: input.url ?? undefined,
       id: input.id ?? undefined,
-      icon: `${env.PUBLIC_URL}/logos/${logo}`,
-      group: name,
       level: 'active',
     });
   },
