@@ -77,7 +77,7 @@ test('refuses a missing or wrong token, and everything when no token is set', as
 
 test('without a title, the title is the project name', async () => {
   const cases = { 'beacon-arousal': ['Beacon Arousal Detection', 'beacon-arousal-detection-3'], 'Kitchen Remodel 3D': ['Kitchen Remodel 3D', 'kitchen-remodel-3d'],
-    'new-ai-thing': ['New AI Thing', 'general-3'], constructor: ['Constructor', 'general-3'] };
+    'new-ai-thing': ['New AI Thing', 'general-4'], constructor: ['Constructor', 'general-4'] };
   for (const [project, [title, logo]] of Object.entries(cases)) {
     received = [];
     assert.equal((await send({ project, body: '50% done' })).status, 200);
@@ -112,7 +112,7 @@ test('answers 502 when Bark refuses, talks nonsense or is down', async () => {
 });
 
 test('every project has its logo file', () => {
-  for (const { logo } of [...Object.values(projects), { logo: 'general-3.png' }]) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
+  for (const { logo } of [...Object.values(projects), { logo: 'general-4.png' }]) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
 });
 
 // Distance between two colors as the eye sees them (OKLab, times 100). Under 13, two logos look alike at notification size.

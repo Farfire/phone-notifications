@@ -14,7 +14,7 @@ export const projects = {
   'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-3.png' },
   orca: { name: 'Orca', logo: 'orca.png' },
   'paid-tasks-finder': { name: 'Paid Tasks Finder', logo: 'paid-tasks-finder-2.png' },
-  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-4.png' },
+  'sia-fraud-detection': { name: 'SIA Fraud Detection', logo: 'sia-fraud-detection-5.png' },
 };
 
 const upper = new Set(['ai', 'nyc', 'sia', 'dgx', 'qa', 'rag', 'cv', '3d']);
@@ -25,5 +25,5 @@ export function findProject(text) {
   const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (!slug) return null;
   const key = Object.hasOwn(projects, slug) ? slug : Object.keys(projects).find(k => k.startsWith(`${slug}-`));
-  return key ? projects[key] : { name: words(slug), logo: 'general-3.png' };
+  return key ? projects[key] : { name: words(slug), logo: 'general-4.png' };
 }
