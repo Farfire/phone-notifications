@@ -17,7 +17,7 @@ Send Fabian iPhone notifications that show the logo and name of the project they
 
 | Field | Required | Meaning |
 |---|---|---|
-| `project` | yes | Project name or key, for example `birthday-reminder`. Without a logo of its own, it gets the Orca logo |
+| `project` | yes | Project name or key, for example `birthday-reminder`. Without a logo of its own, it gets the yellow bell |
 | `title` | no | Title of the notification. Default: the project name |
 | `body` | yes | Text of the notification, cut after 300 characters; the iPhone shows about four lines, the rest after a long press |
 | `url` | no | Opened by a tap: a web page, or `whatsapp://` for the WhatsApp app |
