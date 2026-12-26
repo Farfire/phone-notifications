@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|
 | 1 | First version | 2026-12-25 | Live; the logo and title were confirmed on the iPhone | Done | [Commit 2a101a9](https://github.com/Farfire/phone-notifications/commit/2a101a9) |
 | 2 | One logo per project, replaces Slack | 2026-12-25 | 13 projects plus a bell for the others; all personal alerts switched | Done | [PROJECT.md](PROJECT.md) |
-| 3 | Remove a notification after sending it | 2026-12-26 | The iPhone did not remove it (likely a known Bark and iOS bug); it now first turns into a quiet closing text | iPhone check pending | [PROJECT.md](PROJECT.md) |
+| 3 | Remove a notification after sending it | 2026-12-26 | The iPhone did not remove it (likely a known Bark and iOS bug); it now first turns into a quiet closing text | Done, closing text confirmed on the iPhone | [PROJECT.md](PROJECT.md) |
 | 4 | A clearly different background for every logo | 2026-12-26 | 6 logos changed; closest pair went from 3.9 to 13.1, checked by a test | Done | [Test](worker.test.js) |
 
 ## Log
