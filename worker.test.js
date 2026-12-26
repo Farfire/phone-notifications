@@ -77,7 +77,7 @@ test('refuses a missing or wrong token, and everything when no token is set', as
 
 test('without a title, the title is the project name', async () => {
   const cases = { 'beacon-arousal': ['Beacon Arousal Detection', 'beacon-arousal-detection-3'], 'Kitchen Remodel 3D': ['Kitchen Remodel 3D', 'kitchen-remodel-3d'],
-    'new-ai-thing': ['New AI Thing', 'general-2'], constructor: ['Constructor', 'general-2'] };
+    'new-ai-thing': ['New AI Thing', 'orca'], constructor: ['Constructor', 'orca'] };
   for (const [project, [title, logo]] of Object.entries(cases)) {
     received = [];
     assert.equal((await send({ project, body: '50% done' })).status, 200);
@@ -112,7 +112,7 @@ test('answers 502 when Bark refuses, talks nonsense or is down', async () => {
 });
 
 test('every project has its logo file', () => {
-  for (const { logo } of [...Object.values(projects), { logo: 'general-2.png' }]) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
+  for (const { logo } of Object.values(projects)) assert.ok(existsSync(new URL(`public/logos/${logo}`, import.meta.url)), logo);
 });
 
 // Distance between two colors as the eye sees them (OKLab, times 100). Under 13, two logos look alike at notification size.
@@ -131,7 +131,7 @@ test('every logo has its own background color, clearly different from all the ot
     assert.ok(color, `${file}: the first rect must be the background, with a #rrggbb fill`);
     return { file, color, lab: oklab(color) };
   });
-  for (const key of [...Object.keys(projects), 'general']) assert.ok(logos.some(({ file }) => file === `${key}.svg`), `art/${key}.svg is missing`);
+  for (const key of Object.keys(projects)) assert.ok(logos.some(({ file }) => file === `${key}.svg`), `art/${key}.svg is missing`);
   const close = logos.flatMap((a, i) => logos.slice(i + 1).map(b => ({ a, b, distance: 100 * Math.hypot(...a.lab.map((v, k) => v - b.lab[k])) }))).filter(pair => pair.distance < 13);
   assert.deepEqual(close.map(({ a, b, distance }) => `${a.file} ${a.color} and ${b.file} ${b.color}: ${distance.toFixed(1)}`), []);
 });

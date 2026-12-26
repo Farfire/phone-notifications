@@ -41,7 +41,7 @@ A new secret can take a few seconds to reach every Cloudflare server. If you get
    'my-project': { name: 'My project', logo: 'my-project.png' },
    ```
 
-   `name` is the title of the notifications, and the group they are filed under in Bark. A project that is not in the list still works, with a bell as its logo.
+   `name` is the title of the notifications, and the group they are filed under in Bark. A project that is not in the list still works, with the Orca logo.
 3. Run `npm test`, then `npx wrangler deploy`.
 
 To change a logo later, give the new file a new name (`my-project-2.png`). The iPhone downloads each address only once.
