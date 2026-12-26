@@ -10,6 +10,7 @@ export const projects = {
   hubia: { name: 'HubIA GPU Server', logo: 'hubia-2.png' },
   'job-master': { name: 'Job Master', logo: 'job-master-2.png' },
   'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard-2.png' },
+  'jow-groceries': { name: 'Jow Groceries', logo: 'jow-groceries.png' },
   'kitchen-remodel-3d': { name: 'Kitchen Remodel 3D', logo: 'kitchen-remodel-3d.png' },
   macbook: { name: 'MacBook', logo: 'macbook-2.png' },
   'nyc-housing-watcher': { name: 'NYC Housing', logo: 'nyc-housing-watcher-3.png' },
