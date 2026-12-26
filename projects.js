@@ -6,6 +6,7 @@ export const projects = {
   anomalydino: { name: 'AnomalyDINO', logo: 'anomalydino-2.png' },
   'beacon-arousal-detection': { name: 'Beacon Arousal Detection', logo: 'beacon-arousal-detection-3.png' },
   'birthday-reminder': { name: 'Birthdays', logo: 'birthday-reminder-2.png' },
+  'colab-credits': { name: 'Colab Credits', logo: 'colab-credits.png' },
   hubia: { name: 'HubIA GPU Server', logo: 'hubia-2.png' },
   'job-master': { name: 'Job Master', logo: 'job-master-2.png' },
   'job-research-dashboard': { name: 'Job Research Dashboard', logo: 'job-research-dashboard-2.png' },
